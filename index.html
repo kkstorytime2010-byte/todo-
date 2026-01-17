@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple To-Do List</title>
+    <style>
+        /* CSS: This makes it look pretty */
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; color: #333; }
+        .input-group { display: flex; gap: 5px; }
+        input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 8px; cursor: pointer; background: #0070f3; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #005bc1; }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #eee; margin-bottom: 5px; padding: 10px; display: flex; justify-content: space-between; border-radius: 4px; }
+        .delete-btn { color: red; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>To-Do List</h2>
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="Add a new task...">
+            <button onclick="addTask()">Add</button>
+        </div>
+        <ul id="todoList">
+            </ul>
+    </div>
+
+    <script>
+        /* JavaScript: This adds the logic */
+        function addTask() {
+            const input = document.getElementById('todoInput');
+            const taskText = input.value.trim();
+            
+            if (taskText === "") return; // Don't add empty tasks
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                ${taskText}
+                <span class="delete-btn" onclick="this.parentElement.remove()">×</span>
+            `;
+
+            document.getElementById('todoList').appendChild(li);
+            input.value = ""; // Clear input after adding
+        }
+    </script>
+
+</body>
+</html>
